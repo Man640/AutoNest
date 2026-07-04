@@ -1,0 +1,137 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-surface, #fff);
+  border-bottom: 1px solid var(--color-border, #eee);
+}
+
+.navbar__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar__logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--color-text, #1a1a1a);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.navbar__logo-accent {
+  color: var(--color-flame, #a83300);
+}
+
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.navbar__link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text, #1a1a1a);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar__link:hover {
+  color: var(--color-flame, #a83300);
+}
+
+.navbar__link--active {
+  border-color: var(--color-flame, #a83300);
+  color: var(--color-flame, #a83300);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.navbar__cart {
+  position: relative;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-text, #1a1a1a);
+}
+
+.navbar__cart-badge {
+  position: absolute;
+  top: -0.6rem;
+  right: -0.9rem;
+  background: var(--color-flame, #a83300);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.3rem;
+}
+
+.navbar__user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navbar__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.navbar__toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--color-text, #1a1a1a);
+}
+
+@media (max-width: 768px) {
+  .navbar__nav {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--color-surface, #fff);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    transform: translateY(-150%);
+    transition: transform 0.25s ease;
+    border-bottom: 1px solid var(--color-border, #eee);
+  }
+
+  .navbar__nav--open {
+    transform: translateY(0);
+  }
+
+  .navbar__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .navbar__toggle {
+    display: flex;
+  }
+}
